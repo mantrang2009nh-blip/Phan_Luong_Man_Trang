@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phan Lương Mẫn Trang | Lớp 12C1 - E-Portfolio Tuyển Sinh & Học Bổng</title>
+    
+    <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        lavender: {
+                            50: '#fcfaff',
+                            100: '#f5effd',
+                            200: '#ebe0fb',
+                            300: '#d8c2f7',
+                            400: '#be98f0',
+                            500: '#a36ee6',
+                            600: '#8b4dd6',
+                            700: '#753ab9',
+                            800: '#623198',
+                            900: '#51297b',
+                        },
+                        rosepink: {
+                            50: '#fff5f8',
+                            100: '#ffeaf0',
+                            200: '#ffd5e2',
+                            300: '#ffb2ca',
+                            400: '#ff80a8',
+                            500: '#f75288',
+                            600: '#e32f6b',
+                            700: '#c01f54',
+                            800: '#9f1d48',
+                            900: '#841d3f',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Glassmorphism */
+        body {
+            background-color: #fcfaff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(235, 224, 251, 0.7) 0px, transparent 50%),
+                radial-gradient(at 100% 10%, rgba(255, 213, 226, 0.65) 0px, transparent 50%),
+                radial-gradient(at 50% 60%, rgba(245, 239, 253, 0.8) 0px, transparent 55%),
+                radial-gradient(at 90% 90%, rgba(255, 234, 240, 0.7) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #2d1b3d;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 35px -5px rgba(139, 77, 214, 0.08), 0 4px 15px -3px rgba(247, 82, 136, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(216, 194, 247, 0.4);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #753ab9 0%, #d9387a 55%, #f75288 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8b4dd6 0%, #e32f6b 100%);
+        }
+
+        .gradient-bg-soft {
+            background: linear-gradient(135deg, rgba(139, 77, 214, 0.1) 0%, rgba(247, 82, 136, 0.1) 100%);
+        }
+
+        .avatar-ring {
+            background: linear-gradient(135deg, #a36ee6, #ff80a8, #753ab9, #e32f6b);
+            background-size: 300% 300%;
+            animation: gradientBorder 6s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Edit Mode Styling */
+        body.edit-mode-active [data-editable] {
+            outline: 2px dashed #d9387a;
+            outline-offset: 4px;
+            border-radius: 6px;
+            background-color: rgba(255, 245, 248, 0.8);
+            cursor: text;
+            transition: all 0.2s ease;
+        }
+
+        body.edit-mode-active [data-editable]:focus {
+            outline: 2px solid #8b4dd6;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(139, 77, 214, 0.15);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5effd;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #be98f0, #ff80a8);
+            border-radius: 9999px;
+        }
+
+        /* Print / A4 Export Optimization */
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #1f122b !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .glass-card {
+                background: #ffffff !important;
+                box-shadow: none !important;
+                border: 1px solid #e5d4f7 !important;
+                break-inside: avoid;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+                break-inside: avoid;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rosepink-200 selection:text-lavender-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- Edit Mode Banner (Hidden by default) -->
+    <div id="edit-banner" class="hidden fixed top-16 left-0 right-0 z-40 bg-gradient-to-r from-lavender-700 via-rosepink-600 to-lavender-700 text-white text-xs sm:text-sm py-2 px-4 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
+                <span><strong>Chế độ Chỉnh sửa Trực tiếp đang bật:</strong> Bấm vào bất kỳ văn bản nào có viền đứt nét để sửa nội dung. Thay đổi tự động lưu!</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetPortfolioData()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white font-medium transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục gốc
+                </button>
+                <button onclick="toggleEditMode()" class="px-3 py-1 rounded-full bg-white text-lavender-800 font-semibold hover:bg-lavender-50 transition">
+                    <i class="fa-solid fa-check mr-1"></i> Hoàn tất
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav no-print transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Stylized Monogram Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center text-white font-serif font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        MT
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg leading-tight gradient-text">Mẫn Trang</span>
+                        <span class="text-[11px] font-medium text-lavender-600 tracking-wider uppercase">Lớp 12C1 • Portfolio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-700">
+                    <a href="#about" class="hover:text-rosepink-600 transition-colors">Giới thiệu</a>
+                    <a href="#achievements" class="hover:text-rosepink-600 transition-colors">Học vấn & Thành tích</a>
+                    <a href="#projects" class="hover:text-rosepink-600 transition-colors">Dự án & Hoạt động</a>
+                    <a href="#skills" class="hover:text-rosepink-600 transition-colors">Kỹ năng</a>
+                    <a href="#contact" class="hover:text-rosepink-600 transition-colors">Liên hệ</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Toggle Edit Mode -->
+                    <button id="btn-edit-mode" onclick="toggleEditMode()" title="Chỉnh sửa trực tiếp nội dung" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-lavender-200 bg-white/80 text-lavender-700 hover:bg-lavender-100 transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-pen-to-square text-rosepink-500"></i>
+                        <span class="hidden sm:inline">Chỉnh sửa</span>
+                    </button>
+
+                    <!-- Print / Export PDF Button -->
+                    <button onclick="exportPortfolioPDF()" title="Tải CV / In Portfolio chuẩn A4" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white gradient-bg hover:opacity-95 transition flex items-center gap-1.5 shadow-md shadow-rosepink-500/20">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>In / Lưu PDF</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-lavender-800 hover:bg-lavender-100 transition" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-b border-lavender-100 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-lavender-50 hover:text-rosepink-600">Giới thiệu & Mục tiêu</a>
+            <a href="#achievements" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-lavender-50 hover:text-rosepink-600">Học vấn & Thành tích</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-lavender-50 hover:text-rosepink-600">Dự án & Hoạt động</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-lavender-50 hover:text-rosepink-600">Kỹ năng & Năng lực</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-lavender-50 hover:text-rosepink-600">Thư ngỏ & Liên hệ</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+            <!-- Decorative Blurred Orbs -->
+            <div class="absolute top-12 left-10 w-64 h-64 bg-lavender-300/30 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+            <div class="absolute bottom-10 right-10 w-72 h-72 bg-rosepink-300/30 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Intro & CTAs -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <!-- Status Pill -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-semibold text-lavender-800 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-rosepink-500 animate-ping"></span>
+                            <span data-editable="hero_badge">Sẵn sàng cho Tuyển sinh Đại học • Học bổng • Thực tập sớm</span>
+                        </div>
+
+                        <!-- Main Name & Tagline -->
+                        <div class="space-y-3">
+                            <p class="text-sm sm:text-base font-semibold uppercase tracking-widest text-rosepink-600" data-editable="hero_greeting">
+                                Xin chào, tôi là
+                            </p>
+                            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight" data-editable="hero_name">
+                                Phan Lương Mẫn Trang
+                            </h1>
+                            <p class="text-base sm:text-lg lg:text-xl font-medium gradient-text" data-editable="hero_tagline">
+                                Học sinh Lớp 12C1 | Ứng viên Tuyển sinh Đại học & Học bổng | Năng động - Sáng tạo - Cầu tiến
+                            </p>
+                        </div>
+
+                        <!-- Personal Statement -->
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0" data-editable="hero_statement">
+                            Với nền tảng học thuật vững vàng tại lớp 12C1 cùng niềm đam mê khám phá tri thức mới, tôi luôn nỗ lực kết nối tư duy phân tích với sự sáng tạo thực tiễn. Tôi khát khao chinh phục môi trường đại học năng động, tìm kiếm cơ hội học bổng phát triển toàn diện và sẵn sàng dấn thân vào các dự án thực tập để tạo ra giá trị tích cực cho cộng đồng.
+                        </p>
+
+                        <!-- Target Goal Badges (Interactive Filter Highlight) -->
+                        <div class="pt-1">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 no-print">Xem trọng tâm hồ sơ theo mục tiêu:</p>
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-2.5">
+                                <button onclick="highlightObjective('university')" class="goal-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white/90 text-lavender-800 border border-lavender-200 hover:border-lavender-500 hover:bg-lavender-50 transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap text-lavender-600"></i> Tuyển sinh Đại học
+                                </button>
+                                <button onclick="highlightObjective('scholarship')" class="goal-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white/90 text-rosepink-700 border border-rosepink-200 hover:border-rosepink-500 hover:bg-rosepink-50 transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-award text-rosepink-500"></i> Săn Học bổng
+                                </button>
+                                <button onclick="highlightObjective('internship')" class="goal-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white/90 text-purple-800 border border-purple-200 hover:border-purple-500 hover:bg-purple-50 transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-briefcase text-purple-600"></i> Việc làm & Thực tập
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Primary CTAs -->
+                        <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 no-print">
+                            <a href="#achievements" class="px-6 py-3.5 rounded-2xl font-semibold text-white gradient-bg shadow-lg shadow-rosepink-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                <span>Xem Hồ sơ Năng lực</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="#contact" class="px-6 py-3.5 rounded-2xl font-semibold text-lavender-800 glass-card hover:bg-white transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-paper-plane text-rosepink-500"></i>
+                                <span>Liên hệ & Kết nối</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Artistic Portrait Frame with Upload -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative group max-w-xs sm:max-w-sm w-full animate-float">
+                            <!-- Decorative Back Card -->
+                            <div class="absolute -inset-3 rounded-[2.2rem] avatar-ring opacity-75 blur-md group-hover:opacity-100 transition duration-500"></div>
+                            
+                            <!-- Main Portrait Container -->
+                            <div class="relative rounded-[2rem] p-2 avatar-ring shadow-2xl">
+                                <div class="relative rounded-[1.65rem] overflow-hidden bg-lavender-100 aspect-[4/5]">
+                                    <!-- Artistic SVG / Default Illustration Portrait with Upload Overlay -->
+                                    <img id="profile-avatar" 
+                                         src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" 
+                                         onerror="this.src='https://placehold.co/600x750/f5effd/753ab9?text=Phan+Lương+Mẫn+Trang\nLớp+12C1'"
+                                         alt="Phan Lương Mẫn Trang - Lớp 12C1" 
+                                         class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                                    
+                                    <!-- Subtle Bottom Gradient Overlay -->
+                                    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-lavender-950/75 via-lavender-900/30 to-transparent flex items-end p-5">
+                                        <div class="text-white">
+                                            <p class="font-serif font-bold text-lg leading-snug">Mẫn Trang • 12C1</p>
+                                            <p class="text-xs text-rosepink-200 font-medium">Niên khóa 2024 – 2027</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Upload Photo Button Overlay -->
+                                    <label for="avatar-upload" class="no-print absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-lavender-800 text-xs font-semibold shadow-md cursor-pointer backdrop-blur-md transition flex items-center gap-1.5 opacity-90 hover:opacity-100">
+                                        <i class="fa-solid fa-camera text-rosepink-500"></i>
+                                        <span>Đổi ảnh</span>
+                                    </label>
+                                    <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                                </div>
+                            </div>
+
+                            <!-- Floating Achievement Badge 1 -->
+                            <div class="glass-card rounded-2xl px-4 py-3 shadow-lg absolute -left-4 sm:-left-6 top-10 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-lavender-100 text-lavender-700 flex items-center justify-center font-bold text-lg">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">GPA Tích lũy</p>
+                                    <p class="text-sm font-bold text-slate-900" data-editable="hero_stat_gpa">9.4 / 10.0</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Achievement Badge 2 -->
+                            <div class="glass-card rounded-2xl px-4 py-3 shadow-lg absolute -right-3 sm:-right-5 bottom-12 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-rosepink-100 text-rosepink-600 flex items-center justify-center font-bold text-lg">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Danh hiệu</p>
+                                    <p class="text-sm font-bold text-slate-900" data-editable="hero_stat_award">Học sinh Xuất sắc</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT & STRATEGIC OBJECTIVES SECTION -->
+        <section id="about" class="py-16 lg:py-24 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-lavender-100 text-lavender-700">
+                        Hồ sơ Cá nhân & Định hướng
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Chân dung & <span class="gradient-text">Mục tiêu Chiến lược</span>
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Sự kết hợp hài hòa giữa kỷ luật học tập nghiêm túc, tư duy mở và tinh thần dấn thân trong các hoạt động tập thể.
+                    </p>
+                </div>
+
+                <!-- Personal Info Profile Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 mb-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 text-rosepink-600 font-semibold text-sm">
+                                <i class="fa-solid fa-quote-left text-xl opacity-60"></i>
+                                <span>Slogan cá nhân</span>
+                            </div>
+                            <blockquote class="font-serif italic text-xl sm:text-2xl text-slate-800 leading-relaxed" data-editable="about_slogan">
+                                “Kỷ luật tạo nên bản lĩnh, sáng tạo mở lối tương lai — Luôn học hỏi không ngừng để phiên bản hôm nay tốt hơn ngày hôm qua.”
+                            </blockquote>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-editable="about_bio">
+                                Là học sinh lớp 12C1, tôi luôn duy trì tinh thần chủ động trong học tập và tích cực đảm nhận vai trò kết nối trong các dự án ngoại khóa của trường. Tôi tin rằng thành công bền vững đến từ sự kiên trì trau dồi chuyên môn song hành cùng trái tim biết sẻ chia.
+                            </p>
+                        </div>
+
+                        <!-- Key Info Grid -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-white/70 border border-lavender-100 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl gradient-bg-soft text-lavender-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Họ và tên đầy đủ</p>
+                                    <p class="font-bold text-slate-800 mt-0.5" data-editable="info_fullname">Phan Lương Mẫn Trang</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/70 border border-lavender-100 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl gradient-bg-soft text-rosepink-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Đơn vị lớp & Niên khóa</p>
+                                    <p class="font-bold text-slate-800 mt-0.5" data-editable="info_class">Lớp 12C1 • Niên khóa 2024 – 2027</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/70 border border-lavender-100 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl gradient-bg-soft text-lavender-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-compass"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Định hướng Ngành học</p>
+                                    <p class="font-bold text-slate-800 mt-0.5" data-editable="info_major">Kinh tế – Quản trị / Truyền thông & Công nghệ số</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/70 border border-lavender-100 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl gradient-bg-soft text-rosepink-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-language"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Ngoại ngữ & Tin học</p>
+                                    <p class="font-bold text-slate-800 mt-0.5" data-editable="info_lang">Tiếng Anh Giao tiếp & Học thuật • MOS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Strategic Objectives Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Objective 1: University Admission -->
+                    <div id="obj-university" class="objective-card glass-card rounded-3xl p-7 hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-lavender-500">
+                        <div class="w-14 h-14 rounded-2xl bg-lavender-100 text-lavender-700 flex items-center justify-center text-2xl mb-5 shadow-inner">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-lavender-50 text-lavender-700 text-xs font-semibold mb-2">
+                            Mục tiêu 01
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3" data-editable="obj1_title">Tuyển sinh Đại học</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="obj1_desc">
+                            Nền tảng kiến thức vững chắc ở các môn trọng điểm lớp 12C1, tư duy phản biện sắc bén và phương pháp tự học chủ động để sẵn sàng chinh phục chương trình đại học chất lượng cao.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-lavender-500"></i> <span data-editable="obj1_p1">Xét tuyển học bạ & Đánh giá năng lực</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-lavender-500"></i> <span data-editable="obj1_p2">Năng lực nghiên cứu & tự chủ học thuật</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Objective 2: Scholarship -->
+                    <div id="obj-scholarship" class="objective-card glass-card rounded-3xl p-7 hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-rosepink-500">
+                        <div class="w-14 h-14 rounded-2xl bg-rosepink-100 text-rosepink-600 flex items-center justify-center text-2xl mb-5 shadow-inner">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-rosepink-50 text-rosepink-700 text-xs font-semibold mb-2">
+                            Mục tiêu 02
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3" data-editable="obj2_title">Săn Học bổng Tài năng</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="obj2_desc">
+                            Thành tích học tập xuất sắc duy trì xuyên suốt bậc THPT, tinh thần lãnh đạo trong hoạt động cộng đồng và cam kết lan tỏa giá trị phát triển bền vững.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-rosepink-500"></i> <span data-editable="obj2_p1">Hồ sơ ngoại khóa & Dự án xã hội nổi bật</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-rosepink-500"></i> <span data-editable="obj2_p2">Tầm nhìn rõ ràng & Khát vọng cống hiến</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Objective 3: Jobs & Early Internship -->
+                    <div id="obj-internship" class="objective-card glass-card rounded-3xl p-7 hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-purple-600">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-5 shadow-inner">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold mb-2">
+                            Mục tiêu 03
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3" data-editable="obj3_title">Việc làm & Thực tập Sớm</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="obj3_desc">
+                            Kỹ năng làm việc nhóm chuyên nghiệp, giao tiếp thuyết phục, thành thạo công cụ số và khả năng thích nghi nhanh với môi trường doanh nghiệp thực tế.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-600"></i> <span data-editable="obj3_p1">Thực tập sinh Truyền thông / Trợ lý Dự án</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-600"></i> <span data-editable="obj3_p2">Tác phong kỷ luật, đúng hạn & cầu thị</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EDUCATION & ACHIEVEMENTS SECTION -->
+        <section id="achievements" class="py-16 lg:py-24 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Filter Tabs -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="space-y-2">
+                        <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rosepink-100 text-rosepink-700">
+                            Hành trình Tri thức
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                            Học vấn & <span class="gradient-text">Thành tích Nổi bật</span>
+                        </h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 no-print" id="achievement-filters">
+                        <button onclick="filterAchievements('all')" data-filter="all" class="ach-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold gradient-bg text-white shadow-sm transition">
+                            Tất cả
+                        </button>
+                        <button onclick="filterAchievements('academic')" data-filter="academic" class="ach-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-lavender-100 transition">
+                            Học thuật
+                        </button>
+                        <button onclick="filterAchievements('extracurricular')" data-filter="extracurricular" class="ach-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-lavender-100 transition">
+                            Ngoại khóa
+                        </button>
+                        <button onclick="filterAchievements('certificate')" data-filter="certificate" class="ach-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 text-slate-700 hover:bg-lavender-100 transition">
+                            Chứng chỉ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Academic Metrics Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-lavender-600 mb-1">Điểm Trung bình (GPA)</p>
+                        <p class="font-serif text-3xl sm:text-4xl font-bold gradient-text" data-editable="metric_gpa">9.4</p>
+                        <p class="text-xs text-slate-500 mt-1" data-editable="metric_gpa_sub">Xếp loại Học lực Giỏi / Xuất sắc</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-rosepink-600 mb-1">Môn Thế mạnh</p>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-editable="metric_subjects">Anh • Văn • Toán</p>
+                        <p class="text-xs text-slate-500 mt-1" data-editable="metric_subjects_sub">Điểm tổng kết trên 9.5</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-lavender-600 mb-1">Ngoại ngữ</p>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-editable="metric_english">IELTS 7.0+</p>
+                        <p class="text-xs text-slate-500 mt-1" data-editable="metric_english_sub">Mục tiêu & Năng lực tương đương</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-rosepink-600 mb-1">Hoạt động & Dự án</p>
+                        <p class="font-serif text-3xl sm:text-4xl font-bold gradient-text" data-editable="metric_projects">08+</p>
+                        <p class="text-xs text-slate-500 mt-1" data-editable="metric_projects_sub">Vai trò Trưởng nhóm & Điều phối</p>
+                    </div>
+                </div>
+
+                <!-- Timeline + Achievement Cards Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left: High School Education Timeline -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 h-full">
+                            <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg gradient-bg text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                </span>
+                                <span>Lộ trình Học tập THPT</span>
+                            </h3>
+
+                            <div class="relative border-l-2 border-lavender-200 ml-3.5 space-y-8">
+                                <!-- Timeline Item 1 -->
+                                <div class="relative pl-7">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full gradient-bg ring-4 ring-white"></span>
+                                    <span class="text-xs font-bold text-rosepink-600 uppercase tracking-wider" data-editable="tl_1_year">2026 – 2027 (Hiện tại)</span>
+                                    <h4 class="font-bold text-slate-900 text-base mt-0.5" data-editable="tl_1_title">Học sinh Lớp 12C1</h4>
+                                    <p class="text-sm text-slate-600 mt-1 leading-relaxed" data-editable="tl_1_desc">
+                                        Tập trung ôn luyện chuyên sâu kỳ thi Tốt nghiệp THPT, hoàn thiện hồ sơ xét tuyển Đại học và tham gia Ban cán sự lớp năng động.
+                                    </p>
+                                </div>
+
+                                <!-- Timeline Item 2 -->
+                                <div class="relative pl-7">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-lavender-400 ring-4 ring-white"></span>
+                                    <span class="text-xs font-bold text-lavender-600 uppercase tracking-wider" data-editable="tl_2_year">2025 – 2026</span>
+                                    <h4 class="font-bold text-slate-900 text-base mt-0.5" data-editable="tl_2_title">Học sinh Lớp 11C1</h4>
+                                    <p class="text-sm text-slate-600 mt-1 leading-relaxed" data-editable="tl_2_desc">
+                                        Đạt danh hiệu Học sinh Giỏi toàn diện, tham gia đội tuyển học sinh giỏi và chủ trì dự án truyền thông của Câu lạc bộ trường.
+                                    </p>
+                                </div>
+
+                                <!-- Timeline Item 3 -->
+                                <div class="relative pl-7">
+                                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-rosepink-300 ring-4 ring-white"></span>
+                                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" data-editable="tl_3_year">2024 – 2025</span>
+                                    <h4 class="font-bold text-slate-900 text-base mt-0.5" data-editable="tl_3_title">Học sinh Lớp 10C1</h4>
+                                    <p class="text-sm text-slate-600 mt-1 leading-relaxed" data-editable="tl_3_desc">
+                                        Khởi đầu ấn tượng tại môi trường THPT với thành tích top đầu lớp, tích cực hòa nhập vào các hoạt động Đoàn – Hội.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Achievement Badges Grid -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" id="achievements-grid">
+                        <!-- Card 1: Academic -->
+                        <div class="ach-card glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-lavender-400 transition" data-category="academic">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-lavender-100 text-lavender-700 text-xs font-semibold">Học thuật</span>
+                                    <span class="text-xs font-medium text-slate-400">2025 – 2026</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1.5" data-editable="ach_1_title">Giải Nhì Kỳ thi Học sinh Giỏi Cấp Trường / Tỉnh</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-editable="ach_1_desc">
+                                    Ghi dấu ấn với tư duy lập luận sắc bén và khả năng phân tích chuyên sâu ở môn thế mạnh.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-lavender-100/80 flex items-center gap-2 text-xs font-semibold text-lavender-700">
+                                <i class="fa-solid fa-award text-amber-500"></i>
+                                <span data-editable="ach_1_org">Sở Giáo dục & Đào tạo / Trường THPT</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Academic -->
+                        <div class="ach-card glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-lavender-400 transition" data-category="academic">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-lavender-100 text-lavender-700 text-xs font-semibold">Học thuật</span>
+                                    <span class="text-xs font-medium text-slate-400">3 Năm liền</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1.5" data-editable="ach_2_title">Danh hiệu Học sinh Xuất sắc Toàn diện</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-editable="ach_2_desc">
+                                    Duy trì điểm trung bình các môn trên 9.0 và rèn luyện hạnh kiểm Tốt trong suốt các năm học THPT.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-lavender-100/80 flex items-center gap-2 text-xs font-semibold text-lavender-700">
+                                <i class="fa-solid fa-star text-amber-500"></i>
+                                <span data-editable="ach_2_org">Top 3 Thành tích Lớp 12C1</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Extracurricular -->
+                        <div class="ach-card glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-rosepink-400 transition" data-category="extracurricular">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-rosepink-100 text-rosepink-700 text-xs font-semibold">Ngoại khóa</span>
+                                    <span class="text-xs font-medium text-slate-400">2025 – 2026</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1.5" data-editable="ach_3_title">Gương mặt Đoàn viên Tiêu biểu & Cán bộ lớp</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-editable="ach_3_desc">
+                                    Tổ chức thành công chuỗi hoạt động văn hóa, thiện nguyện và kết nối tập thể lớp 12C1.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-lavender-100/80 flex items-center gap-2 text-xs font-semibold text-rosepink-600">
+                                <i class="fa-solid fa-heart text-rosepink-500"></i>
+                                <span data-editable="ach_3_org">Đoàn Thanh niên Trường THPT</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Certificate -->
+                        <div class="ach-card glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-purple-400 transition" data-category="certificate">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-semibold">Chứng chỉ</span>
+                                    <span class="text-xs font-medium text-slate-400">2026</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1.5" data-editable="ach_4_title">Chứng chỉ Ngoại ngữ & Tin học Văn phòng MOS</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-editable="ach_4_desc">
+                                    Sử dụng thành thạo tiếng Anh trong thuyết trình, đọc tài liệu nghiên cứu và bộ công cụ Microsoft Office, Canva.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-lavender-100/80 flex items-center gap-2 text-xs font-semibold text-purple-700">
+                                <i class="fa-solid fa-certificate text-purple-600"></i>
+                                <span data-editable="ach_4_org">Chứng nhận Quốc tế & Kỹ năng số</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS & EXTRACURRICULARS SECTION (Interactive Modal Cards) -->
+        <section id="projects" class="py-16 lg:py-24 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-lavender-100 text-lavender-700">
+                        Trải nghiệm Thực tiễn
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Dự án Cá nhân & <span class="gradient-text">Hoạt động Ngoại khóa</span>
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Bấm vào từng thẻ dự án để xem chi tiết vai trò, quy mô tổ chức và những kết quả thực tế mà Mẫn Trang đã đóng góp.
+                    </p>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Project 1 -->
+                    <div onclick="openProjectModal(0)" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl gradient-bg text-white flex items-center justify-center text-xl shadow-md">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-lavender-100 text-lavender-800">
+                                    Nghiên cứu & Khởi nghiệp
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-rosepink-600 transition-colors mb-2" data-editable="proj_1_title">
+                                Dự án Sáng tạo Xanh Học đường “EcoYouth 12C1”
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="proj_1_summary">
+                                Xây dựng mô hình tái chế rác thải nhựa thành vật dụng học tập thân thiện môi trường và tổ chức chiến dịch nâng cao nhận thức sống xanh cho học sinh toàn trường.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-lavender-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-lavender-700"><i class="fa-solid fa-user-tag mr-1.5"></i> Trưởng nhóm Dự án</span>
+                            <span class="text-rosepink-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div onclick="openProjectModal(1)" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rosepink-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-md">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rosepink-100 text-rosepink-800">
+                                    Tình nguyện & Cộng đồng
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-rosepink-600 transition-colors mb-2" data-editable="proj_2_title">
+                                Chiến dịch Thiện nguyện “Nắng Ấm Mùa Tri Thức”
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="proj_2_summary">
+                                Điều phối hoạt động gây quỹ sách, dụng cụ học tập và tổ chức lớp học kỹ năng mềm cuối tuần cho các em nhỏ có hoàn cảnh khó khăn tại địa phương.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-lavender-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-lavender-700"><i class="fa-solid fa-user-tag mr-1.5"></i> Phó Ban Điều phối & Đối ngoại</span>
+                            <span class="text-rosepink-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div onclick="openProjectModal(2)" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md">
+                                    <i class="fa-solid fa-microphone-lines"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800">
+                                    Ban Tổ chức Sự kiện & CLB
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-rosepink-600 transition-colors mb-2" data-editable="proj_3_title">
+                                Diễn đàn Hùng biện & Hướng nghiệp Trẻ THPT
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="proj_3_summary">
+                                Lên kịch bản chương trình, kết nối diễn giả khách mời và điều hành khâu tổ chức sự kiện thu hút hơn 400 học sinh khối 11 và 12 tham dự.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-lavender-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-lavender-700"><i class="fa-solid fa-user-tag mr-1.5"></i> Trưởng Ban Nội dung & Sự kiện</span>
+                            <span class="text-rosepink-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div onclick="openProjectModal(3)" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-rosepink-500 text-white flex items-center justify-center text-xl shadow-md">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-100 text-fuchsia-800">
+                                    Sáng tạo Nội dung & Truyền thông
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-rosepink-600 transition-colors mb-2" data-editable="proj_4_title">
+                                Kênh Truyền thông Học đường & Bản tin Tuổi 18
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4" data-editable="proj_4_summary">
+                                Sáng tạo ấn phẩm thiết kế, viết bài truyền cảm hứng học tập và quản lý trang thông tin cộng đồng học sinh với lượng tương tác tự nhiên cao.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-lavender-100 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-lavender-700"><i class="fa-solid fa-user-tag mr-1.5"></i> Content Creator & Designer</span>
+                            <span class="text-rosepink-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SKILLS & COMPETENCIES SECTION -->
+        <section id="skills" class="py-16 lg:py-24 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rosepink-100 text-rosepink-700">
+                        Năng lực Cốt lõi
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Kỹ năng Chuyên môn & <span class="gradient-text">Phẩm chất Cá nhân</span>
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Bộ kỹ năng được tôi luyện qua học tập thực tế, hoạt động đội nhóm và tự học công nghệ.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Group 1: Hard Skills / Academic & Digital -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-lavender-100">
+                            <div class="w-11 h-11 rounded-2xl bg-lavender-100 text-lavender-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Kỹ năng Chuyên môn & Học thuật</h3>
+                                <p class="text-xs text-slate-500">Nền tảng hỗ trợ học đại học & công việc văn phòng</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-800" data-editable="skill_h1_name">Ngoại ngữ (Tiếng Anh Học thuật & Giao tiếp)</span>
+                                    <span class="text-lavender-700" data-editable="skill_h1_val">90%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-lavender-100 rounded-full overflow-hidden">
+                                    <div class="h-full gradient-bg rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-800" data-editable="skill_h2_name">Tin học Văn phòng & Công cụ Số (Word, Excel, PowerPoint, Canva)</span>
+                                    <span class="text-lavender-700" data-editable="skill_h2_val">92%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-lavender-100 rounded-full overflow-hidden">
+                                    <div class="h-full gradient-bg rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-800" data-editable="skill_h3_name">Nghiên cứu, Tổng hợp & Phân tích Thông tin</span>
+                                    <span class="text-lavender-700" data-editable="skill_h3_val">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-lavender-100 rounded-full overflow-hidden">
+                                    <div class="h-full gradient-bg rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span class="text-slate-800" data-editable="skill_h4_name">Thuyết trình, Viết nội dung & Tranh biện</span>
+                                    <span class="text-lavender-700" data-editable="skill_h4_val">94%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-lavender-100 rounded-full overflow-hidden">
+                                    <div class="h-full gradient-bg rounded-full" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tool Tags -->
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-white text-xs font-medium text-slate-700 border border-lavender-200">Microsoft Office</span>
+                            <span class="px-3 py-1 rounded-xl bg-white text-xs font-medium text-slate-700 border border-lavender-200">Google Workspace</span>
+                            <span class="px-3 py-1 rounded-xl bg-white text-xs font-medium text-slate-700 border border-lavender-200">Canva Design</span>
+                            <span class="px-3 py-1 rounded-xl bg-white text-xs font-medium text-slate-700 border border-lavender-200">Notion</span>
+                            <span class="px-3 py-1 rounded-xl bg-white text-xs font-medium text-slate-700 border border-lavender-200">AI Tools Prompting</span>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Soft Skills & Core Values -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                        <div class="flex items-center gap-3 pb-4 border-b border-rosepink-100">
+                            <div class="w-11 h-11 rounded-2xl bg-rosepink-100 text-rosepink-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Kỹ năng Mềm & Phẩm chất</h3>
+                                <p class="text-xs text-slate-500">Chìa khóa hòa nhập, dẫn dắt và tạo giá trị tập thể</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-white/80 border border-rosepink-100 space-y-1.5">
+                                <div class="w-9 h-9 rounded-xl bg-rosepink-50 text-rosepink-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-900" data-editable="soft_1_title">Quản lý Thời gian</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-editable="soft_1_desc">
+                                    Cân bằng hiệu quả giữa lịch học lớp 12C1 cường độ cao và các dự án ngoại khóa.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/80 border border-lavender-100 space-y-1.5">
+                                <div class="w-9 h-9 rounded-xl bg-lavender-50 text-lavender-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-900" data-editable="soft_2_title">Lãnh đạo & Làm việc nhóm</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-editable="soft_2_desc">
+                                    Biết lắng nghe, phân công công việc hợp lý và truyền động lực cho thành viên.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/80 border border-lavender-100 space-y-1.5">
+                                <div class="w-9 h-9 rounded-xl bg-lavender-50 text-lavender-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-palette"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-900" data-editable="soft_3_title">Tư duy Sáng tạo</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-editable="soft_3_desc">
+                                    Luôn đề xuất góc nhìn mới mẻ, giải pháp linh hoạt trong truyền thông và tổ chức.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/80 border border-rosepink-100 space-y-1.5">
+                                <div class="w-9 h-9 rounded-xl bg-rosepink-50 text-rosepink-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-puzzle-piece"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-slate-900" data-editable="soft_4_title">Giải quyết Vấn đề</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-editable="soft_4_desc">
+                                    Giữ sự bình tĩnh trước áp lực, phân tích nguyên nhân gốc rễ và xử lý tình huống nhanh nhạy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PERSONAL PITCH & CONTACT SECTION -->
+        <section id="contact" class="py-16 lg:py-24 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-[2.2rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                    <!-- Subtle Corner Glow -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-rosepink-300/25 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-lavender-300/25 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
+                        <!-- Left Column: Open Letter / Personal Pitch -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-lavender-100 text-lavender-700">
+                                Thư ngỏ & Kết nối
+                            </span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                                Lời nhắn gửi tới <span class="gradient-text">Quý Thầy Cô & Nhà Tuyển dụng</span>
+                            </h2>
+                            <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed" data-editable="contact_pitch">
+                                <p>
+                                    Kính gửi Hội đồng Tuyển sinh, Quỹ Học bổng và Quý Nhà tuyển dụng,
+                                </p>
+                                <p>
+                                    Trang Portfolio này là bức tranh chân thực nhất ghi lại hành trình nỗ lực, trưởng thành và khát vọng vươn lên của em trong suốt những năm tháng học tập tại lớp 12C1. Em tin rằng với thái độ cầu thị, tinh thần trách nhiệm cao và khả năng học hỏi nhanh, em sẽ không chỉ hoàn thành xuất sắc chương trình đào tạo mà còn đóng góp tích cực vào văn hóa của nhà trường và tổ chức.
+                                </p>
+                                <p class="font-medium text-slate-800">
+                                    Em rất mong có cơ hội được trao đổi trực tiếp trong buổi phỏng vấn sắp tới. Trân trọng cảm ơn!
+                                </p>
+                            </div>
+
+                            <!-- One-Click Copy Contact Details -->
+                            <div class="pt-2 space-y-3">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Thông tin liên hệ nhanh (Bấm để sao chép):</p>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <!-- Email -->
+                                    <button onclick="copyText('mantrang.12c1@gmail.com', 'Email')" class="p-3.5 rounded-2xl bg-white/90 hover:bg-white border border-lavender-200 flex items-center justify-between text-left transition group shadow-sm">
+                                        <div class="flex items-center gap-3 overflow-hidden">
+                                            <div class="w-9 h-9 rounded-xl bg-rosepink-100 text-rosepink-600 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-envelope"></i>
+                                            </div>
+                                            <div class="truncate">
+                                                <p class="text-[11px] text-slate-400 font-medium">Email</p>
+                                                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate" data-editable="contact_email">mantrang.12c1@gmail.com</p>
+                                            </div>
+                                        </div>
+                                        <i class="fa-regular fa-copy text-slate-400 group-hover:text-rosepink-600 ml-2"></i>
+                                    </button>
+
+                                    <!-- Phone / Zalo -->
+                                    <button onclick="copyText('0901 234 567', 'Số điện thoại / Zalo')" class="p-3.5 rounded-2xl bg-white/90 hover:bg-white border border-lavender-200 flex items-center justify-between text-left transition group shadow-sm">
+                                        <div class="flex items-center gap-3 overflow-hidden">
+                                            <div class="w-9 h-9 rounded-xl bg-lavender-100 text-lavender-700 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-phone"></i>
+                                            </div>
+                                            <div class="truncate">
+                                                <p class="text-[11px] text-slate-400 font-medium">Điện thoại / Zalo</p>
+                                                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate" data-editable="contact_phone">0901 234 567</p>
+                                            </div>
+                                        </div>
+                                        <i class="fa-regular fa-copy text-slate-400 group-hover:text-lavender-700 ml-2"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Social Links -->
+                                <div class="flex flex-wrap gap-2.5 pt-1 no-print">
+                                    <a href="#contact" onclick="copyText('linkedin.com/in/phanluongmantrang', 'Liên kết LinkedIn')" class="px-4 py-2 rounded-xl bg-white/80 hover:bg-lavender-50 border border-lavender-200 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+                                        <i class="fa-brands fa-linkedin text-[#0a66c2] text-sm"></i> LinkedIn
+                                    </a>
+                                    <a href="#contact" onclick="copyText('facebook.com/phanluongmantrang', 'Liên kết Facebook')" class="px-4 py-2 rounded-xl bg-white/80 hover:bg-lavender-50 border border-lavender-200 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+                                        <i class="fa-brands fa-facebook text-[#1877f2] text-sm"></i> Facebook
+                                    </a>
+                                    <a href="#contact" onclick="copyText('Zalo: 0901 234 567', 'Số Zalo')" class="px-4 py-2 rounded-xl bg-white/80 hover:bg-rosepink-50 border border-rosepink-200 text-xs font-semibold text-slate-700 flex items-center gap-2 transition">
+                                        <i class="fa-solid fa-comment-dots text-rosepink-500 text-sm"></i> Zalo Cá nhân
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Direct Message Form -->
+                        <div class="lg:col-span-6 no-print">
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white/85 rounded-3xl p-6 sm:p-8 border border-lavender-100 shadow-lg space-y-4">
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Gửi Lời mời Phỏng vấn / Kết nối</h3>
+                                <p class="text-xs text-slate-500 mb-4">Vui lòng để lại thông tin, Mẫn Trang sẽ phản hồi trong vòng 24 giờ.</p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Họ tên / Đơn vị *</label>
+                                        <input type="text" required placeholder="VD: Ban Tuyển sinh ĐH..." class="w-full px-4 py-2.5 rounded-xl bg-lavender-50/50 border border-lavender-200 text-sm focus:outline-none focus:border-rosepink-500 focus:bg-white transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email liên hệ *</label>
+                                        <input type="email" required placeholder="email@donvi.edu.vn" class="w-full px-4 py-2.5 rounded-xl bg-lavender-50/50 border border-lavender-200 text-sm focus:outline-none focus:border-rosepink-500 focus:bg-white transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Mục đích kết nối</label>
+                                    <select class="w-full px-4 py-2.5 rounded-xl bg-lavender-50/50 border border-lavender-200 text-sm text-slate-700 focus:outline-none focus:border-rosepink-500 focus:bg-white transition">
+                                        <option value="admission">Tư vấn & Phỏng vấn Tuyển sinh Đại học</option>
+                                        <option value="scholarship">Xét duyệt & Phỏng vấn Học bổng</option>
+                                        <option value="internship">Cơ hội Thực tập / Việc làm bán thời gian</option>
+                                        <option value="project">Hợp tác Dự án & Hoạt động Cộng đồng</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nội dung lời nhắn *</label>
+                                    <textarea rows="4" required placeholder="Nhập nội dung trao đổi hoặc lịch hẹn phỏng vấn..." class="w-full px-4 py-2.5 rounded-xl bg-lavender-50/50 border border-lavender-200 text-sm focus:outline-none focus:border-rosepink-500 focus:bg-white transition resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 rounded-2xl font-semibold text-white gradient-bg shadow-md shadow-rosepink-500/20 hover:opacity-95 transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Gửi Tin nhắn Ngay</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-lavender-200/60 bg-white/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg gradient-bg text-white font-serif font-bold text-xs flex items-center justify-center">MT</span>
+                <span>© 2026 <strong class="text-slate-800">Phan Lương Mẫn Trang</strong> • Lớp 12C1.</span>
+            </div>
+            <p class="text-center sm:text-right">
+                E-Portfolio Tuyển sinh Đại học, Học bổng & Cơ hội Nghề nghiệp.
+            </p>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm no-print" onclick="closeProjectModal(event)">
+        <div class="glass-card bg-white/95 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.25s_ease-out]" onclick="event.stopPropagation()">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-lavender-100 hover:bg-rosepink-100 text-slate-700 hover:text-rosepink-600 flex items-center justify-center transition" aria-label="Đóng">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-lavender-100 text-lavender-700">Danh mục</span>
+                    <span id="modal-time" class="text-xs font-medium text-slate-400"><i class="fa-regular fa-calendar mr-1"></i> Thời gian</span>
+                </div>
+
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Tiêu đề dự án</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-lavender-50/70 border border-lavender-100 text-xs sm:text-sm">
+                    <div>
+                        <span class="text-slate-400 block text-xs">Vai trò đảm nhận</span>
+                        <strong id="modal-role" class="text-lavender-900">Trưởng nhóm</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-xs">Quy mô & Đối tượng</span>
+                        <strong id="modal-scale" class="text-rosepink-700">Toàn trường</strong>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-slate-800">Mô tả chi tiết & Hành động thực hiện:</h4>
+                    <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-slate-800">Kết quả & Giá trị đạt được:</h4>
+                    <ul id="modal-results" class="space-y-1.5 text-sm text-slate-700"></ul>
+                </div>
+
+                <div class="pt-3 flex justify-end">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white gradient-bg hover:opacity-95 transition">
+                        Đóng cửa sổ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Project Data for Modal Popups
+        const projectsData = [
+            {
+                badge: "Nghiên cứu Khoa học & Khởi nghiệp",
+                time: "09/2025 – 04/2026",
+                title: "Dự án Sáng tạo Xanh Học đường “EcoYouth 12C1”",
+                role: "Trưởng nhóm Dự án & Phụ trách Kế hoạch",
+                scale: "Hơn 600 học sinh & 15 lớp tham gia",
+                desc: "Khởi xướng ý tưởng thu gom, phân loại rác thải nhựa và giấy vụn tại trường THPT để tái chế thành sổ tay, hộp bút thủ công gây quỹ môi trường. Trực tiếp xây dựng kế hoạch vận hành, thuyết trình gọi vốn nội bộ và điều phối nhóm 12 thành viên.",
+                results: [
+                    "Thu gom và tái chế hơn 180kg giấy và chai nhựa trong 2 học kỳ.",
+                    "Đạt Giải Khuyến khích / Giải Ý tưởng Sáng tạo cấp trường.",
+                    "Rèn luyện tư duy quản trị dự án, lập ngân sách và thuyết trình phản biện."
+                ]
+            },
+            {
+                badge: "Tình nguyện & Công tác Xã hội",
+                time: "11/2025 – 02/2026",
+                title: "Chiến dịch Thiện nguyện “Nắng Ấm Mùa Tri Thức”",
+                role: "Phó Ban Điều phối & Đối ngoại",
+                scale: "Hỗ trợ 85 em học sinh tiểu học vùng khó khăn",
+                desc: "Tổ chức chuỗi hoạt động gây quỹ thông qua đêm nhạc học đường và gian hàng handmade. Trực tiếp liên hệ nhà tài trợ, phân loại quà tặng và dẫn dắt nhóm tình nguyện viên tổ chức sân chơi đọc sách, kỹ năng giao tiếp cho trẻ em.",
+                results: [
+                    "Trao tặng 85 suất học bổng nhỏ và hơn 500 đầu sách thiếu nhi.",
+                    "Xây dựng mạng lưới kết nối bền chặt giữa học sinh lớp 12C1 và các tổ chức thiện nguyện địa phương.",
+                    "Phát triển kỹ năng giao tiếp đối ngoại và xử lý tình huống thực tế."
+                ]
+            },
+            {
+                badge: "Ban Tổ chức Sự kiện & CLB",
+                time: "03/2026",
+                title: "Diễn đàn Hùng biện & Hướng nghiệp Trẻ THPT",
+                role: "Trưởng Ban Nội dung & Điều phối Sự kiện",
+                scale: "400+ học sinh khối 11, 12 & 4 diễn giả khách mời",
+                desc: "Chịu trách nhiệm lên ý tưởng chủ đề, biên tập bộ câu hỏi thảo luận về định hướng ngành nghề thời đại số, làm việc với diễn giả cựu học sinh và điều hành kịch bản xuyên suốt sự kiện.",
+                results: [
+                    "Sự kiện diễn ra đúng tiến độ với mức độ hài lòng 96% từ người tham dự.",
+                    "Tạo cầu nối thực tế giúp học sinh lớp 12 giải đáp thắc mắc về chọn ngành, săn học bổng.",
+                    "Nâng cao bản lĩnh làm chủ sân khấu và năng lực điều phối đội ngũ."
+                ]
+            },
+            {
+                badge: "Sáng tạo Nội dung & Truyền thông",
+                time: "2024 – 2026",
+                title: "Kênh Truyền thông Học đường & Bản tin Tuổi 18",
+                role: "Content Creator & Thiết kế Ấn phẩm",
+                scale: "Cộng đồng hơn 2.500 người theo dõi",
+                desc: "Lên tuyến bài viết chia sẻ phương pháp học tập hiệu quả, mẹo ghi nhớ kiến thức lớp 12 và thiết kế poster, infographic truyền thông cho các hoạt động của lớp 12C1 và Đoàn trường.",
+                results: [
+                    "Sản xuất hơn 60 ấn phẩm truyền thông và bài viết đạt tương tác cao.",
+                    "Làm chủ công cụ Canva, biên tập nội dung chuẩn mực, giàu cảm xúc.",
+                    "Sẵn sàng đảm nhận các vị trí Thực tập sinh Truyền thông / Marketing cơ bản."
+                ]
+            }
+        ];
+
+        // Toast Notification Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-500' : 'fa-circle-info text-lavender-600';
+            
+            toast.className = 'pointer-events-auto glass-card bg-white/95 px-4 py-3 rounded-2xl shadow-xl border border-lavender-200 flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-800 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Highlight Objective Card when clicking Hero Goal Pills
+        function highlightObjective(target) {
+            const aboutSection = document.getElementById('about');
+            aboutSection.scrollIntoView({ behavior: 'smooth' });
+
+            document.querySelectorAll('.objective-card').forEach(card => {
+                card.classList.remove('ring-4', 'ring-rosepink-400/50', 'scale-[1.02]');
+            });
+
+            setTimeout(() => {
+                const targetCard = document.getElementById(`obj-${target}`);
+                if (targetCard) {
+                    targetCard.classList.add('ring-4', 'ring-rosepink-400/50', 'scale-[1.02]');
+                    setTimeout(() => {
+                        targetCard.classList.remove('ring-4', 'ring-rosepink-400/50', 'scale-[1.02]');
+                    }, 2200);
+                }
+            }, 450);
+        }
+
+        // Filter Achievements by Category
+        function filterAchievements(category) {
+            // Update button states
+            document.querySelectorAll('.ach-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('gradient-bg', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white/80', 'text-slate-700');
+                } else {
+                    btn.classList.remove('gradient-bg', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white/80', 'text-slate-700');
+                }
+            });
+
+            // Filter cards
+            document.querySelectorAll('.ach-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Open Project Detail Modal
+        function openProjectModal(index) {
+            const proj = projectsData[index];
+            if (!proj) return;
+
+            document.getElementById('modal-badge').textContent = proj.badge;
+            document.getElementById('modal-time').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${proj.time}`;
+            document.getElementById('modal-title').textContent = proj.title;
+            document.getElementById('modal-role').textContent = proj.role;
+            document.getElementById('modal-scale').textContent = proj.scale;
+            document.getElementById('modal-desc').textContent = proj.desc;
+
+            const resultsList = document.getElementById('modal-results');
+            resultsList.innerHTML = proj.results.map(item => 
+                `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-rosepink-500 mt-1"></i><span>${item}</span></li>`
+            ).join('');
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Project Detail Modal
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // One-Click Copy to Clipboard (using fallback execCommand for iframe compatibility)
+        function copyText(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Đã sao chép ${label}: ${text}`);
+            } catch (err) {
+                showToast(`Không thể sao chép tự động. Vui lòng chọn thủ công: ${text}`, 'info');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Handle Contact Form Submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            showToast('Cảm ơn bạn! Lời nhắn đã được gửi tới Phan Lương Mẫn Trang.');
+            event.target.reset();
+        }
+
+        // Export / Print Portfolio A4
+        function exportPortfolioPDF() {
+            if (isEditMode) {
+                toggleEditMode();
+            }
+            showToast('Đang mở giao diện In / Lưu PDF chuẩn A4...', 'info');
+            setTimeout(() => {
+                window.print();
+            }, 400);
+        }
+
+        // Handle Custom Portrait Image Upload & Save to LocalStorage
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                document.getElementById('profile-avatar').src = imgData;
+                try {
+                    localStorage.setItem('plmt_portfolio_avatar', imgData);
+                    showToast('Đã cập nhật ảnh đại diện thành công!');
+                } catch (err) {
+                    showToast('Ảnh đã hiển thị (dung lượng lớn nên không lưu tạm vào trình duyệt).', 'info');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Live Edit Mode Logic with LocalStorage Persistence
+        let isEditMode = false;
+        const STORAGE_KEY = 'plmt_portfolio_data_v1';
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const banner = document.getElementById('edit-banner');
+            const btn = document.getElementById('btn-edit-mode');
+            const editables = document.querySelectorAll('[data-editable]');
+
+            if (isEditMode) {
+                body.classList.add('edit-mode-active');
+                banner.classList.remove('hidden');
+                btn.classList.add('bg-rosepink-100', 'border-rosepink-400', 'text-rosepink-700');
+                editables.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                showToast('Đã bật chế độ chỉnh sửa trực tiếp!', 'info');
+            } else {
+                body.classList.remove('edit-mode-active');
+                banner.classList.add('hidden');
+                btn.classList.remove('bg-rosepink-100', 'border-rosepink-400', 'text-rosepink-700');
+                editables.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+                savePortfolioData();
+                showToast('Đã lưu các thay đổi nội dung!');
+            }
+        }
+
+        function savePortfolioData() {
+            const data = {};
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                const key = el.getAttribute('data-editable');
+                data[key] = el.innerHTML;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function loadPortfolioData() {
+            try {
+                const savedAvatar = localStorage.getItem('plmt_portfolio_avatar');
+                if (savedAvatar) {
+                    document.getElementById('profile-avatar').src = savedAvatar;
+                }
+
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    document.querySelectorAll('[data-editable]').forEach(el => {
+                        const key = el.getAttribute('data-editable');
+                        if (parsed[key] !== undefined) {
+                            el.innerHTML = parsed[key];
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Không thể tải dữ liệu lưu tạm:', e);
+            }
+        }
+
+        function resetPortfolioData() {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem('plmt_portfolio_avatar');
+            showToast('Đang khôi phục nội dung mặc định...', 'info');
+            setTimeout(() => location.reload(), 600);
+        }
+
+        // Auto-save on input while editing
+        document.addEventListener('input', function(e) {
+            if (isEditMode && e.target.hasAttribute('data-editable')) {
+                savePortfolioData();
+            }
+        });
+
+        // Scroll Reveal Observer
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // Initialize on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPortfolioData();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
